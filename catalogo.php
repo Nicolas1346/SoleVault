@@ -1,33 +1,15 @@
 <?php
 
-$pesquisa = '';
-
-if (isset($_GET['buscar'])) {
-    $pesquisa = $_GET['buscar'];
-}
-
-$categoria = '';
-
-if (isset($_GET['categoria'])) {
-    $categoria = $_GET['categoria'];
-}
-
-$tamanho = '';
-
-if (isset($_GET['tamanho'])) {
-    $tamanho = $_GET['tamanho'];
-}
-
-$marcas = '';
-
-if (isset($_GET['marcas'])) {
-    $marcas = $_GET['marcas'];
-}
-
 require_once 'conexao.php';
+require_once 'protecao.php';
 
-$sql = $sql = "SELECT * FROM produtos
-        WHERE (nome LIKE :pesquisa OR marca LIKE :pesquisa)
+$pesquisa = trim($_GET['buscar'] ?? '');
+$categoria = $_GET['categoria'] ?? '';
+$tamanho = $_GET['tamanho'] ?? '';
+$marcas = $_GET['marcas'] ?? '';
+
+$sql = "SELECT * FROM produtos
+        WHERE (nome LIKE :pesquisa_nome OR marca LIKE :pesquisa_marca)
         AND (:categoria = '' OR categoria = :categoria)
         AND (:tamanho = '' OR tamanho = :tamanho)
         AND (:marcas = '' OR marca = :marcas)";
@@ -35,7 +17,8 @@ $sql = $sql = "SELECT * FROM produtos
 $consulta = $pdo->prepare($sql);
 
 $consulta->execute([
-    'pesquisa' => "%$pesquisa%",
+    'pesquisa_nome' => "%$pesquisa%",
+    'pesquisa_marca' => "%$pesquisa%",
     'categoria' => $categoria,
     'tamanho' => $tamanho,
     'marcas' => $marcas
@@ -51,84 +34,98 @@ $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | SoleVault</title>
-
     <link rel="stylesheet" href="css/catalogo.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Catálogo de Produtos</h1>
-    </header>
+<header>
+    <h1>Catálogo de Produtos</h1>
+</header>
 
-    <main>
+<main>
 
-        <form method="GET">
+    <form method="GET">
 
-            <input
-                type="text"
-                name="buscar"
-                placeholder="Buscar por nome ou marca..."
-                value="<?php echo htmlspecialchars($pesquisa) ?>"
-            >
+        <input
+            type="text"
+            name="buscar"
+            placeholder="Buscar por nome ou marca..."
+            value="<?= escapar($pesquisa) ?>"
+        >
 
-            <button>Pesquisar</button>
+        <button type="submit">Pesquisar</button>
 
-            <label for="categoria">Categoria:</label>
+        <label for="categoria">Categoria:</label>
 
-            <select id="categoria" name="categoria">
-                <option value="">Todos</option>
-                <option value="tenis"  <?php if ($categoria == 'tenis') echo 'selected'; ?>>Tenis</option>
-                <option value="roupas" <?php if ($categoria == 'roupas') echo 'selected'; ?>>Roupas</option>
-            </select>
+        <select id="categoria" name="categoria">
+            <option value="">Todos</option>
+            <option value="tenis" <?= $categoria === 'tenis' ? 'selected' : '' ?>>Tênis</option>
+            <option value="roupas" <?= $categoria === 'roupas' ? 'selected' : '' ?>>Roupas</option>
+        </select>
 
-            <label for="tamanho">Tamanho:</label>
+        <label for="tamanho">Tamanho:</label>
 
-            <select id="tamanho" name="tamanho">
-                <option value="">Todos</option>
-                <option value="36/39" <?php if ($tamanho == '36/39') echo 'selected'; ?>> Tamanho 36/39</option> 
-                <option value="32/35"  <?php if ($tamanho == '32/35') echo 'selected'; ?>> Tamanho 32/35</option>
-                <option value="M" <?php if ($tamanho == 'M') echo 'selected'; ?>> M </option>
-            </select>
+        <select id="tamanho" name="tamanho">
+            <option value="">Todos</option>
+            <option value="36/39" <?= $tamanho === '36/39' ? 'selected' : '' ?>>36/39</option>
+            <option value="32/35" <?= $tamanho === '32/35' ? 'selected' : '' ?>>32/35</option>
+            <option value="M" <?= $tamanho === 'M' ? 'selected' : '' ?>>M</option>
+        </select>
 
-            <label for="marcas">Marcas:</label>
+        <label for="marcas">Marcas:</label>
 
-            <select id="marcas" name="marcas">
-                <option value="">Todos</option>
-                <option value="Blacknine" <?php if ($marcas == 'Blacknine') echo 'selected'; ?>>Blacknine</option>
-                <option value="Hocks" <?php if ($marcas == 'Hocks') echo 'selected'; ?>>Hocks</option>
-            </select>
+        <select id="marcas" name="marcas">
+            <option value="">Todos</option>
+            <option value="Blacknine" <?= $marcas === 'Blacknine' ? 'selected' : '' ?>>Blacknine</option>
+            <option value="Hocks" <?= $marcas === 'Hocks' ? 'selected' : '' ?>>Hocks</option>
+        </select>
 
-        </form>
+    </form>
 
-        <section>
+    <section>
 
-            <h2>Produtos Disponíveis</h2>
+        <h2>Produtos disponíveis</h2>
+
+        <?php if ($produtos): ?>
 
             <?php foreach ($produtos as $produto): ?>
 
                 <article class="produto">
 
-                    <h3><?php echo $produto['nome']; ?></h3>
+                    <h3><?= escapar($produto['nome']) ?></h3>
 
                     <img
-                        src="<?php echo $produto['imagem']; ?>"
-                        alt="<?php echo $produto['nome']; ?>"
+                        src="<?= escapar($produto['imagem']) ?>"
+                        alt="<?= escapar($produto['nome']) ?>"
                     >
 
-                    <p>Marca: <?php echo $produto['marca']; ?></p>
+                    <p>Marca: <?= escapar($produto['marca']) ?></p>
 
-                    <p>Preço: R$ <?php echo number_format($produto['preco'], 2, ',', '.'); ?></p>
+                    <p>
+                        Preço:
+                        R$ <?= number_format((float)$produto['preco'], 2, ',', '.') ?>
+                    </p>
 
-                    <p>Tamanho: <?php echo $produto['tamanho']; ?></p>
+                    <p>Tamanho: <?= escapar($produto['tamanho']) ?></p>
+
+                    <a href="detalhes.php?id=<?= (int)$produto['id'] ?>">
+                        Ver detalhes
+                    </a>
 
                 </article>
 
             <?php endforeach; ?>
 
-        </section>
+        <?php else: ?>
 
-    </main>
+            <p>Nenhum produto encontrado.</p>
+
+        <?php endif; ?>
+
+    </section>
+
+</main>
 
 </body>
 </html>
