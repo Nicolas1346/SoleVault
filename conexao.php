@@ -6,7 +6,7 @@ $senha    = "";
 
 try {
     $pdo = new PDO(
-        "mysql:host=$servidor;port=3306;dbname=$banco;charset=utf8mb4",
+        "mysql:host=$servidor;port=3307;dbname=$banco;charset=utf8mb4",
         $usuario,
         $senha
     );

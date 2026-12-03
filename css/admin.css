@@ -1,0 +1,158 @@
+
+.painel {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.cabecalho-pagina {
+    margin: 25px 0;
+}
+
+.cabecalho-pagina h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.cabecalho-pagina .subtitulo {
+    color: #666;
+}
+
+.formulario {
+    width: 100%;
+}
+
+.grade-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.formulario label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.formulario textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.acoes-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.secundario {
+    background: #666;
+}
+
+.secundario:hover {
+    background: #444;
+}
+
+.mensagem {
+    padding: 12px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.erro {
+    background: #ffe1e1;
+    color: #a00000;
+    border: 1px solid #e6aaaa;
+}
+
+.sucesso {
+    background: #e0f5e5;
+    color: #17632a;
+    border: 1px solid #a6d8b2;
+}
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.tabela-responsiva table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+.tabela-responsiva th,
+.tabela-responsiva td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.tabela-responsiva th {
+    background: #eee;
+}
+
+.tabela-responsiva tr:hover {
+    background: #f8f8f8;
+}
+
+.acoes-tabela {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pequeno {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.perigo {
+    background: #b3261e;
+}
+
+.perigo:hover {
+    background: #871c16;
+}
+
+.estreito {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 650px) {
+    .grade-form {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-largo {
+        grid-column: auto;
+    }
+
+    .painel {
+        padding: 16px;
+    }
+}
