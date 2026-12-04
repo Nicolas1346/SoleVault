@@ -1,0 +1,13 @@
+USE solevault;
+
+CREATE TABLE IF NOT EXISTS produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    marca VARCHAR(100) NOT NULL,
+    nome VARCHAR(150) NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    tamanho VARCHAR(20) NOT NULL,
+    descricao TEXT,
+    imagem VARCHAR(500) NOT NULL,
+    criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
+);
