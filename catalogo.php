@@ -35,13 +35,26 @@ $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | SoleVault</title>
     <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
 
+   <header class="topo">
+        <a class="logo" href="index.php">SoleVault</a>
+        <nav>
+            <a href="index.php">Início</a>
+            <a href="criar_admin.php">Administrador</a>
+        </nav>
+    </header>
+
+
+
 <header>
     <h1>Catálogo de Produtos</h1>
 </header>
+
+
 
 <main>
 
@@ -62,6 +75,7 @@ $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
             <option value="">Todos</option>
             <option value="tenis" <?= $categoria === 'tenis' ? 'selected' : '' ?>>Tênis</option>
             <option value="roupas" <?= $categoria === 'roupas' ? 'selected' : '' ?>>Roupas</option>
+            <option value="acessorios" <?= $categoria === 'acessorios' ? 'selected' : '' ?>>Acessorios</option>
         </select>
 
         <label for="tamanho">Tamanho:</label>

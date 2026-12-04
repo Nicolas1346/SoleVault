@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $descricao = trim($_POST['descricao'] ?? '');
             $imagem = trim($_POST['imagem'] ?? '');
 
-            if ($nome === '' || $marca === '' || !in_array($categoria, ['tenis', 'roupas'], true)
+            if ($nome === '' || $marca === '' || !in_array($categoria, ['tenis', 'roupas', 'acessorios'], true)
                 || !is_numeric($preco) || (float)$preco < 0 || $tamanho === '' || $imagem === '') {
                 $erro = 'Preencha os campos obrigatórios corretamente.';
             } elseif (strlen($imagem) > 500) {
@@ -116,6 +116,7 @@ $token = gerar_token_csrf();
                     <option value="">Selecione</option>
                     <option value="tenis" <?= (($produtoEdicao['categoria'] ?? '') === 'tenis') ? 'selected' : '' ?>>Tênis</option>
                     <option value="roupas" <?= (($produtoEdicao['categoria'] ?? '') === 'roupas') ? 'selected' : '' ?>>Roupas</option>
+                     <option value="acessorios" <?= (($produtoEdicao['categoria'] ?? '') === 'acessorios') ? 'selected' : '' ?>>Acessorios</option>
                 </select>
             </label>
             <label>Preço (ex.: 379.90)

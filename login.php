@@ -68,15 +68,15 @@ $token = gerar_token_csrf();
 
 <div class="container">
     <main>
-
         <?php foreach ($erros as $erro): ?>
             <p class="erro"><?= escapar($erro) ?></p>
         <?php endforeach; ?>
 
         <h1>Bem-vindo de volta!</h1>
-
+        
         <p>Entre na sua conta e continue explorando o melhor
         <br> do <span class="destaque">streetwear.</span></p>
+        
 
         <form action="login.php" method="POST">
 
@@ -99,7 +99,10 @@ $token = gerar_token_csrf();
             <a href="cadastro.php">Cadastre-se</a>
         </p>
 
-    </main>
+    </main> 
+
+    <aside>
+    </aside>
 </div>
 
 </body>

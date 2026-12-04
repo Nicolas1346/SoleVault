@@ -7,6 +7,7 @@ function escapar_inicio($valor)
     return htmlspecialchars((string)($valor ?? ''), ENT_QUOTES, 'UTF-8');
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -24,7 +25,6 @@ function escapar_inicio($valor)
             <a href="index.php">Início</a>
             <a href="catalogo.php">Catálogo</a>
             <a href="criar_admin.php">Administrador</a>
-            <a href="cadastro.php">Casdastre-se</a>
         </nav>
     </header>
 
@@ -63,6 +63,7 @@ function escapar_inicio($valor)
             <?php else: ?>
                 <p>Em breve, novos produtos por aqui.</p>
             <?php endif; ?>
+
         </section>
     </main>
 
