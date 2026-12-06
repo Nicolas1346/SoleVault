@@ -75,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$jaExisteAdmin) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar administrador | SoleVault</title>
     <link rel="stylesheet" href="css/site.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 
 <body>
