@@ -24,6 +24,7 @@ function escapar_inicio($valor)
         <nav>
             <a href="index.php">Início</a>
             <a href="catalogo.php">Catálogo</a>
+            <a href="assistente.php">Assistente IA</a>
             <a href="criar_admin.php">Administrador</a>
         </nav>
     </header>

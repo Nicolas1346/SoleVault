@@ -43,8 +43,8 @@ $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
    <header class="topo">
         <a class="logo" href="index.php">SoleVault</a>
         <nav>
-            <a href="index.php">Início</a>
-            <a href="criar_admin.php">Administrador</a>
+            <a href="index.php">→</a>
+
         </nav>
     </header>
 
