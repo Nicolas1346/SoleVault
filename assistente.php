@@ -10,6 +10,7 @@ $csrfToken = gerar_token_csrf();
     <title>Assistente IA | SoleVault</title>
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/assistente.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 <body>
     <header class="topo">
