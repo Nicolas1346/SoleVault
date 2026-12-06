@@ -30,6 +30,7 @@ if (!$produto) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= escapar($produto['nome']) ?> | SoleVault</title>
     <link rel="stylesheet" href="css/site.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 
 <body>
