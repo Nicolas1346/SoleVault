@@ -16,6 +16,7 @@ function escapar_inicio($valor)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SoleVault | Streetwear e Sneakers</title>
     <link rel="stylesheet" href="css/site.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 
 <body>
