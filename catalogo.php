@@ -36,6 +36,7 @@ $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
     <title>Catálogo | SoleVault</title>
     <link rel="stylesheet" href="css/catalogo.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 
 <body>
