@@ -8,7 +8,7 @@ $porta    = getenv("MYSQLPORT");
 
 try {
     $pdo = new PDO(
-        "mysql:host=$servidor;port=3006;dbname=$banco;charset=utf8mb4",
+        "mysql:host=$servidor;port=$porta;dbname=$banco;charset=utf8mb4",
         $usuario,
         $senha
     );
