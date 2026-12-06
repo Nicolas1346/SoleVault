@@ -1,12 +1,14 @@
+
 <?php
-$servidor = "127.0.0.1";
-$banco    = "solevault";
-$usuario  = "root";
-$senha    = "";
+$servidor = getenv("MYSQLHOST");
+$banco    = getenv("MYSQLDATABASE");
+$usuario  = getenv("MYSQLUSER");
+$senha    = getenv("MYSQLPASSWORD");
+$porta    = getenv("MYSQLPORT");
 
 try {
     $pdo = new PDO(
-        "mysql:host=$servidor;port=3306;dbname=$banco;charset=utf8mb4",
+        "mysql:host=$servidor;port=3006;dbname=$banco;charset=utf8mb4",
         $usuario,
         $senha
     );
@@ -17,5 +19,4 @@ try {
     error_log($e->getMessage());
     die("Erro ao conectar ao banco de dados.");
 }
-
 ?>
