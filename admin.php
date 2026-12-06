@@ -83,6 +83,7 @@ $token = gerar_token_csrf();
     <title>Painel administrativo | SoleVault</title>
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="manifest" href="/manifest.json">
 </head>
 <body>
 <header class="topo">
